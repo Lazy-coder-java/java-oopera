@@ -14,13 +14,17 @@ public class Main {
         Director director1 = new Director("Анна", "Смирнова", Gender.FEMALE, 10);
         Director director2 = new Director("Олег", "Кузнецов", Gender.MALE, 7);
 
+        Person musicAuthorOpera = new Person("Жорж", "Бизе", Gender.MALE);
+        Person musicAuthorBallet = new Person("Пётр", "Чайковский", Gender.MALE);
+        Person choreographer = new Person("Мариус", "Петипа", Gender.MALE);
+
         Show drama = new Show("Чайка", 120, director1);
 
         Opera opera = new Opera(
                 "Кармен",
                 150,
                 director2,
-                "Бизе",
+                musicAuthorOpera,
                 "История о любви и свободе",
                 40
         );
@@ -29,9 +33,9 @@ public class Main {
                 "Щелкунчик",
                 140,
                 director1,
-                "Чайковский",
+                musicAuthorBallet,
                 "Сказка о Рождестве",
-                "Иванов"
+                choreographer
         );
 
         drama.addActor(actor1);

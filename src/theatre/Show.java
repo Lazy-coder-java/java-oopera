@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Show {
+
     protected String title;
     protected int duration;
     protected Director director;
@@ -26,6 +27,7 @@ public class Show {
         System.out.println("Актёры спектакля «" + title + "»:");
         if (listOfActors.isEmpty()) {
             System.out.println("— актёров нет");
+            return;
         }
         for (Actor actor : listOfActors) {
             System.out.println("— " + actor);
@@ -41,18 +43,32 @@ public class Show {
     }
 
     public void replaceActor(String surname, Actor newActor) {
+
+        List<Actor> foundActors = new ArrayList<>();
+
+        for (Actor actor : listOfActors) {
+            if (actor.getSurname().equals(surname)) {
+                foundActors.add(actor);
+            }
+        }
+
+        if (foundActors.isEmpty()) {
+            System.out.println("⚠ Актёр с фамилией " + surname + " не найден");
+            return;
+        }
+
+        if (foundActors.size() > 1) {
+            System.out.println("⚠ Найдено несколько актёров с фамилией " + surname
+                    + ". Замена невозможна.");
+            return;
+        }
+
         if (listOfActors.contains(newActor)) {
             System.out.println("⚠ Актёр уже есть в спектакле: " + newActor);
             return;
         }
 
-        for (int i = 0; i < listOfActors.size(); i++) {
-            if (listOfActors.get(i).getSurname().equals(surname)) {
-                listOfActors.set(i, newActor);
-                return;
-            }
-        }
-
-        System.out.println("⚠ Актёр с фамилией " + surname + " не найден");
+        int index = listOfActors.indexOf(foundActors.get(0));
+        listOfActors.set(index, newActor);
     }
 }
